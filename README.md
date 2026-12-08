@@ -46,5 +46,7 @@ openssl pkeyutl -verify -pubin -inkey BYTEVERITY_RELEASE_PUBKEY.pem \
 
 ## Licensing
 
-- Benchmark harnesses, adapters, SQL files, and documentation in this repository are **MIT-licensed** (`LICENSE-MIT`).
-- Compiled evaluation binaries distributed via GitHub Releases are provided strictly as black-box stripped executables under the **ByteVerity MDM v6.0 Evaluation & Benchmark Binary License** (`EVALUATION_LICENSE.txt`).
+- **Proprietary Evaluation Binaries (`EVALUATION_LICENSE.txt`):** Governed by the **ByteVerity Software & Evaluation Licence v1.0** ([online](https://byteverity.github.io/byteverity-mdm/license.html)). Free self-service for **Personal Non-Commercial Use** (Schedule A, renewable 90-day periods) and **Public Benchmarking & Non-Production Evaluation** (Schedule C, up to 90 days; zero telemetry; Customer retains full ownership of data & Outputs).
+- **Commercial, Enterprise, OEM / Hosted Service & Institutional Use:** Requires a separate ByteVerity-approved signed Order — contact **`mohit@byteverity.com`**.
+- **Open-Source Harnesses, Adapters, SQL Files & Docs (`LICENSE-MIT`):** Separately licensed under the **MIT License** (does not extend to proprietary binaries).
+- **Governing Law & Notices:** Laws of India (New Delhi B2B arbitration seat; mandatory consumer forums preserved); legal, licensing, security, and abuse contact: **`mohit@byteverity.com`**.
