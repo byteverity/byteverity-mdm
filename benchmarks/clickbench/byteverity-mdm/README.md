@@ -18,3 +18,7 @@ ByteVerity MDM v6.0 (M4.2) is a portable, single-node C++20 analytical SQL serve
 cd byteverity-mdm
 ./benchmark.sh
 ```
+
+## Licensing
+- Evaluation binaries are provided free for public benchmarking & non-production evaluation (Schedule C) and personal non-commercial use (Schedule A) under the [ByteVerity Software & Evaluation Licence v1.0](https://byteverity.github.io/byteverity-mdm/license.html) (contact: `mohit@byteverity.com`).
+- All benchmark scripts and SQL files in this directory are MIT-licensed.
