@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Benchmarks &amp; AWS Verification &mdash; ByteVerity MDM v6.0</title>
+  <meta name="description" content="Complete AWS EC2 qualification results for ByteVerity MDM v6.0 (M4.2): ClickBench Official 43 across 4 SKUs, ClickBench Blind 1B Randomized Challenger PASS, and TPC-H Derived SF100 on AMD64 & ARM64.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">BV</span><span>ByteVerity MDM <span style="color:var(--accent);font-weight:500;">v6.0</span></span></a>
+    <nav class="nav-links">
+      <a href="../index.html">Overview</a>
+      <a href="index.html" class="active">Benchmarks</a>
+      <a href="../docs/index.html">Documentation</a>
+      <a href="../downloads/index.html">Downloads</a>
+      <a href="../license.html">License</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section style="padding-top:48px;">
+    <div class="container">
+      <h1>AWS Benchmark &amp; Verification Report (v6.0 M4.2)</h1>
+      <p class="lead">
+        All external results were collected on stock Ubuntu 24.04 AWS EC2 instances (<code>us-east-1</code>, <code>swapoff -a</code>)
+        running untuned <strong>ByteVerity MDM v6.0 (M4.2)</strong> binaries (<code>tuned = "no"</code>, zero query-result caching, zero primary-key sorting).
+      </p>
+
+      <h2>1. ClickBench Blind 1B Randomized Challenger (<code>c6a.4xlarge</code>, Unmodified Upstream Harness)</h2>
+      <p class="section-sub">
+        Executed on a dedicated <code>c6a.4xlarge</code> (16 vCPU, 32 GiB RAM, 750 GB gp3) using unmodified upstream
+        <code>ClickHouse/ClickBench</code> <code>random/lib/{generate-data.sh,make-format.sh,driver.py,validate.py,metrics.py,production.py}</code>
+        (Group <code>4945d972-5bdc-45b7-a9e8-335c2d2acc7d</code>, <code>seed=e8fd4942adc20842708065a1af637858</code>, <code>1,000,000,000</code> rows,
+        <code>4</code> concurrent workers &times; <code>3</code> repeats &times; <code>100</code> blind randomized SQL queries, 600 s per-query timeout).
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Official Upstream <code>production.py</code> Metric</th>
+              <th class="num">ByteVerity MDM v6.0 (M4.2)</th>
+              <th class="num">ClickHouse 26.10.2.103-stable</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Official <code>production.py</code> Level</strong></td><td class="num good">challenger (PASS)</td><td class="num">challenger</td></tr>
+            <tr><td><strong><code>challenger_passes</code> / Reasons</strong></td><td class="num good">true / []</td><td class="num">true / []</td></tr>
+            <tr><td><strong>Execution Statuses (300 total)</strong></td><td class="num good">300 / 300 ok</td><td class="num">278 ok, 6 wrong, 2 timeout, 14 error</td></tr>
+            <tr><td><strong>Unmodified <code>validate.py</code> Result</strong></td><td class="num good">294 ok, 6 unverified*, 0 wrong</td><td class="num">278 ok, 6 wrong</td></tr>
+            <tr><td><strong>Server OOM Restarts / Crashes / Timeouts</strong></td><td class="num good">0 / 0 / 0</td><td class="num">0 / 0 / 2</td></tr>
+            <tr><td><strong>Total Wall Time (300 concurrent executions)</strong></td><td class="num">6,590.5 s</td><td class="num">3,731.3 s</td></tr>
+            <tr><td><strong>Penalized Total Time (<code>metrics.py</code>)</strong></td><td class="num good">6,590.5 s (-6.3% vs CH)</td><td class="num">7,031.3 s</td></tr>
+            <tr><td><strong>Random Gap / Standard Gap / Widening (&le;10&times; = PASS)</strong></td><td class="num good">2.719&times; / 0.530&times; / 5.13&times;</td><td class="num">1.00&times; / 1.00&times; / 1.00&times;</td></tr>
+            <tr><td><strong>Upstream CI 2TB Cross-Check Widening</strong></td><td class="num good">3.105&times; / 5.86&times; (PASS)</td><td class="num">1.00&times;</td></tr>
+            <tr><td><strong>1B Load Time / On-Disk Storage</strong></td><td class="num good">769.1 s / 85.59 GB (-10.4%)</td><td class="num">767.0 s / 95.55 GB</td></tr>
+            <tr><td><strong>Peak VmHWM / RssFile / VmSwap</strong></td><td class="num good">14.74 GiB / 12.1 MiB / 0 B</td><td class="num">~28&ndash;31 GiB (OOM errors)</td></tr>
+            <tr><td><strong>Post-300Q <code>PRAGMA MEMORY_RECONCILE</code> Drift</strong></td><td class="num good">5.63 MiB (within_eps = true, 0 untracked mmap)</td><td class="num">&mdash;</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.88rem;color:var(--text-muted);">
+        * The 6 <code>unverified</code> executions correspond to the 2 queries (<code>q011</code>, <code>q065</code> &times; 3 repeats) on which ClickHouse 26.10 itself OOM-errored even single-threaded during reference capture; MDM v6.0 completed all 6 executions with status <code>ok</code> and passed both queries bit-for-bit against DuckDB 2.0.1 in independent local 1B verification.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>2. ClickBench Official 43 (100M Rows) Across 4 AWS SKUs</h2>
+      <p class="section-sub">
+        True-Cold <code>2.a</code> restarts <code>mdm60-server</code> and runs <code>sync &amp;&amp; echo 3 &gt; /proc/sys/vm/drop_caches</code> before every query <code>Q0..Q42</code>.
+        On-disk size: <strong>5.77 GiB</strong> (6.20 GB) vs ClickHouse MergeTree 8.77 GiB, Parquet 13.77 GiB, and DuckDB Native 18.53 GiB.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>AWS Instance &amp; Tier</th>
+              <th>Engine</th>
+              <th>Completion</th>
+              <th class="num">Cold Sum</th>
+              <th class="num">Hot Sum</th>
+              <th class="num">10W QPS</th>
+              <th class="num">EBS Write Spill</th>
+              <th class="num">Peak VmHWM</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>c6a.4xlarge</code> (AMD64, 32G, 2.a)</td><td><strong>MDM v6.0 M4.2</strong></td><td class="good">43 / 43</td><td class="num good">18.55 s</td><td class="num good">3.58 s</td><td class="num">5.97</td><td class="num good">0.00 GB</td><td class="num">4,245 MiB</td></tr>
+            <tr><td><code>c6a.4xlarge</code> (AMD64, 32G, Persist)</td><td><strong>MDM v6.0 M4.2</strong></td><td class="good">43 / 43</td><td class="num good">9.24 s</td><td class="num good">3.53 s</td><td class="num good">5.97 (129/129)</td><td class="num good">0.00 GB</td><td class="num">15,560 MiB</td></tr>
+            <tr><td><code>c6a.4xlarge</code> (AMD64, 32G)</td><td>ClickHouse (untuned)</td><td>43 / 43</td><td class="num">72.09 s</td><td class="num">9.55 s</td><td class="num">3.88</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+            <tr><td><code>c6a.4xlarge</code> (AMD64, 32G)</td><td>DuckDB 2.0.1 Native</td><td>43 / 43</td><td class="num">27.25 s</td><td class="num">21.17 s</td><td class="num">&mdash;</td><td class="num">0.00 GB</td><td class="num">17,294 MiB</td></tr>
+            <tr><td><code>c8g.4xlarge</code> (ARM64, 32G, 2.a)</td><td><strong>MDM v6.0 M4.2</strong></td><td class="good">43 / 43</td><td class="num good">12.99 s</td><td class="num good">2.19 s</td><td class="num good">10.72</td><td class="num good">0.00 GB</td><td class="num">4,245 MiB</td></tr>
+            <tr><td><code>c8g.4xlarge</code> (ARM64, 32G, Persist)</td><td><strong>MDM v6.0 M4.2</strong></td><td class="good">43 / 43</td><td class="num good">6.78 s</td><td class="num good">2.16 s</td><td class="num good">10.72 (129/129)</td><td class="num good">0.00 GB</td><td class="num">15,561 MiB</td></tr>
+            <tr><td><code>c8g.4xlarge</code> (ARM64, 32G)</td><td>ClickHouse (untuned)</td><td>43 / 43</td><td class="num">79.19 s</td><td class="num">4.94 s</td><td class="num">2.73</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+            <tr><td><code>c8g.4xlarge</code> (ARM64, 32G)</td><td>DuckDB 2.0.1 Native</td><td>43 / 43</td><td class="num">20.73 s</td><td class="num">10.93 s</td><td class="num">&mdash;</td><td class="num">0.00 GB</td><td class="num">17,170 MiB</td></tr>
+            <tr><td><code>c6a.large</code> (AMD64, 4G, 2.a)</td><td><strong>MDM v6.0 M4.2</strong></td><td class="good">43 / 43</td><td class="num good">122.47 s</td><td class="num good">81.63 s</td><td class="num good">0.34 (129/129)</td><td class="num good">0.00 GB</td><td class="num">1,350 MiB</td></tr>
+            <tr><td><code>c6a.large</code> (AMD64, 4G)</td><td>ClickHouse (untuned)</td><td>43 / 43</td><td class="num">181.21 s</td><td class="num">132.68 s</td><td class="num">0.25</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+            <tr><td><code>c6a.large</code> (AMD64, 4G)</td><td>DuckDB 2.0.1 Native</td><td>43 / 43</td><td class="num">266.45 s</td><td class="num">253.42 s</td><td class="num">&mdash;</td><td class="num">23.73 GB</td><td class="num">3,040 MiB</td></tr>
+            <tr><td><code>t3a.small</code> (AMD64, 2G)</td><td><strong>MDM v6.0 M4.2</strong></td><td class="good">43 / 43</td><td class="num good">152.51 s</td><td class="num good">138.07 s</td><td class="num">&mdash;</td><td class="num good">1.21 GB</td><td class="num">1,228 MiB</td></tr>
+            <tr><td><code>t3a.small</code> (AMD64, 2G)</td><td>DuckDB 2.0.1 Native (Tuned)</td><td class="warn">42 / 43 (Q18 OOM)</td><td class="num">629.37 s</td><td class="num">618.81 s</td><td class="num">&mdash;</td><td class="num">54.86 GB</td><td class="num">1,226 MiB</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>3. TPC-H Derived / OpenHouse SF100 (866M Rows, 8G &amp; 4G Zero-Swap)</h2>
+      <div class="callout warn-box">
+        <strong>TPC Fair Use Notice:</strong> All TPC-H results below are unaudited TPC-H derived / OpenHouse out-of-core benchmark qualifications, not official audited TPC-H publications.
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>AWS Host &amp; Cgroup</th>
+              <th>Engine</th>
+              <th>Exact</th>
+              <th class="num">Cold / Hot Best-of-3</th>
+              <th class="num">$/Suite (Hot)</th>
+              <th class="num">Cost &times; Runtime (USD&middot;s)</th>
+              <th class="num">Peak VmHWM</th>
+              <th class="num">Cgroup Stalls</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>c8g.4xlarge</code> (ARM64) <code>8G</code></td><td><strong>MDM v6.0 M4.2</strong></td><td class="good">22 / 22</td><td class="num">73.61 s / <strong class="good">51.53 s</strong></td><td class="num good">$0.0101</td><td class="num good">0.5212</td><td class="num">2,345 MiB</td><td class="num">47,942</td></tr>
+            <tr><td><code>c8g.4xlarge</code> (ARM64) <code>8G</code></td><td>DuckDB 2.0.1 Native</td><td>22 / 22</td><td class="num">181.77 s / 152.58 s</td><td class="num">$0.0300</td><td class="num">4.5694 (8.77&times;)</td><td class="num">6,883 MiB</td><td class="num">304,735</td></tr>
+            <tr><td><code>c6a.4xlarge</code> (AMD64) <code>8G</code></td><td><strong>MDM v6.0 M4.2</strong></td><td class="good">22 / 22</td><td class="num">99.45 s / <strong class="good">67.03 s</strong></td><td class="num good">$0.0132</td><td class="num good">0.8819</td><td class="num">2,341 MiB</td><td class="num">44,999</td></tr>
+            <tr><td><code>c6a.4xlarge</code> (AMD64) <code>8G</code></td><td>DuckDB 2.0.1 Native</td><td>22 / 22</td><td class="num">125.60 s / 105.62 s</td><td class="num">$0.0220</td><td class="num">2.3211 (2.63&times;)</td><td class="num">6,881 MiB</td><td class="num">303,231</td></tr>
+            <tr><td><code>c8g.4xlarge</code> (ARM64) <code>4G</code></td><td><strong>MDM v6.0 M4.2</strong></td><td class="good">22 / 22</td><td class="num">167.09 s / <strong class="good">164.46 s</strong></td><td class="num good">$0.0323</td><td class="num good">5.3085</td><td class="num">1,995 MiB</td><td class="num good">0</td></tr>
+            <tr><td><code>c8g.4xlarge</code> (ARM64) <code>4G</code></td><td>DuckDB 2.0.1 Native</td><td>22 / 22</td><td class="num">243.08 s / 220.40 s</td><td class="num">$0.0433</td><td class="num">9.5344 (1.80&times;)</td><td class="num">3,722 MiB</td><td class="num">900,780</td></tr>
+            <tr><td><code>c6a.4xlarge</code> (AMD64) <code>4G</code></td><td><strong>MDM v6.0 M4.2</strong></td><td class="good">22 / 22</td><td class="num">171.38 s / 167.21 s</td><td class="num">$0.0328</td><td class="num">5.4879</td><td class="num">1,966 MiB</td><td class="num good">0</td></tr>
+            <tr><td><code>c6a.4xlarge</code> (AMD64) <code>4G</code></td><td>DuckDB 2.0.1 Native</td><td>22 / 22</td><td class="num">162.05 s / 148.19 s</td><td class="num">$0.0308</td><td class="num">4.5688</td><td class="num">3,747 MiB</td><td class="num">928,170</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.9rem;color:var(--text-muted);">
+        Note: DuckDB 2.0.1 Parquet OOM-failed <code>Q13</code> at <code>8G</code> and both <code>Q10</code> &amp; <code>Q13</code> at <code>4G</code> on both AMD64 and ARM64.
+        MDM v6.0 M4.2 reconciled <code>within_eps = true</code> (drift <code>7.4&ndash;8.6 MiB</code>, <code>0</code> untracked mmap, <code>0 B</code> swap) across all four tiers.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-row">
+    <div>&copy; 2026 <strong>ByteVerity</strong>. All rights reserved.</div>
+    <div><a href="../index.html">Home</a> &middot; <a href="../docs/index.html">Docs</a> &middot; <a href="../downloads/index.html">Downloads</a> &middot; <a href="../license.html">License</a></div>
+  </div>
+</footer>
+</body>
+</html>

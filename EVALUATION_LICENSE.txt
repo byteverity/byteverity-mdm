@@ -1,0 +1,42 @@
+BYTEVERITY MDM v6.0 EVALUATION & BENCHMARK BINARY LICENSE AGREEMENT
+
+Copyright (c) 2026 ByteVerity. All rights reserved.
+
+1. GRANT OF LIMITED EVALUATION LICENSE
+ByteVerity grants you ("Evaluator") a non-exclusive, non-transferable,
+revocable, royalty-free license to install, execute, and benchmark the
+accompanying stripped proprietary binary artifacts ("Evaluation Binaries":
+mdm60-server, mdm60-client, mdm60-compile) SOLELY for:
+  (a) Independent technical verification, SQL correctness auditing, and
+      reproducible public or internal performance benchmarking; and
+  (b) Evaluating ByteVerity MDM v6.0 on standard public benchmarks
+      (such as ClickBench, TPC-H derived workloads, and Star Schema
+      Benchmark) or Evaluator's own Parquet datasets.
+
+2. RESTRICTIONS
+Evaluator shall NOT:
+  (a) Decompile, disassemble, reverse engineer, or attempt to derive
+      source code, internal mathematical algorithms, or trade secrets
+      from the Evaluation Binaries (except to the minimum extent
+      expressly required by applicable law);
+  (b) Redistribute, sublicense, rent, lease, or incorporate the
+      Evaluation Binaries into a commercial product or hosted service
+      without a separate written commercial license from ByteVerity;
+  (c) Link the Evaluation Binaries statically or dynamically with
+      copyleft (GPL/AGPL) code in a manner that purports to impose
+      copyleft obligations on the Evaluation Binaries. Interoperation
+      with GPL/AGPL benchmark harnesses is strictly permitted ONLY
+      across separate OS process, CLI, or socket IPC boundaries.
+
+3. OPEN-SOURCE EVALUATION HARNESSES & BENCHMARK ADAPTERS
+All evaluation harnesses, comparison runners, SQL files, adapters,
+install scripts, and verification scripts distributed alongside the
+Evaluation Binaries are separately licensed under the MIT License
+(see LICENSE-MIT) and may be freely inspected, modified, and submitted
+to public benchmark repositories.
+
+4. CRYPTOGRAPHIC VERIFICATION & NO WARRANTY
+Every Evaluation Binary is accompanied by a SHA-256 digest in
+SHA256SUMS.txt and an Ed25519 detached signature (.sig) verifiable
+against BYTEVERITY_RELEASE_PUBKEY.pem. THE EVALUATION BINARIES ARE
+PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.

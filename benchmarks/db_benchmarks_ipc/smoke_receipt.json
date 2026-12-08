@@ -1,0 +1,36 @@
+{
+  "schema_version": "byteverity.db_benchmarks_ipc_smoke.v1",
+  "generated_utc": "2026-12-07T20:12:27.589444+00:00",
+  "engine": "ByteVerity MDM v6.0 (M4.2)",
+  "ipc_boundary": "OS execve() + AF_UNIX socket via mdm60-client (ZERO static/dynamic linking)",
+  "agplv3_taint_isolation": "VERIFIED_SEPARATE_ADDRESS_SPACE",
+  "compile": {
+    "table": "dwdate",
+    "compile_s": 0.0067,
+    "mdm50_bytes": 61440
+  },
+  "count_query": {
+    "wall_s": 0.00198,
+    "stdout_lines": [
+      "n",
+      "2557"
+    ],
+    "stderr_timing": "0.001423"
+  },
+  "memory_reconcile": {
+    "ledger_root_used": 203632,
+    "ledger_root_cap": 96023531520,
+    "ledger_effective_cap": 95989977088,
+    "eps_bytes": 33554432,
+    "global_alloc_live": 203632,
+    "smaps_rss_anon": 2633728,
+    "smaps_rss": 11055104,
+    "cgroup_memory_current": 3256135680,
+    "cgroup_memory_peak": 4748922880,
+    "cgroup_swap_peak": 0,
+    "untracked_mmap_count": 0,
+    "drift_bytes": 2430096,
+    "within_eps": true
+  },
+  "pass": true
+}
