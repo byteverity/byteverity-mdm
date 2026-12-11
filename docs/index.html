@@ -103,7 +103,7 @@
           <p>
             Not a single-table log scanner: the same untuned binary executes ClickBench 43, ClickBench Blind 1B (4 concurrent
             workers), TPC-H derived SF100 8-table joins down to 4 GiB RAM, SSB SF1, WAL/MVCC durable updates, and 10-worker
-            concurrent serving bursts with zero query-result caching.
+            concurrent serving bursts with zero query-result caching (RAM-only block LRU and MVCC-epoch intermediate predicate/condition caches are wiped on restart and configurable via <code>MDM_CR_ALL=0</code>).
           </p>
         </div>
         <div class="card">
@@ -131,7 +131,7 @@
       <h2>Verified AWS Qualification Snapshot (Untuned, Zero Swap)</h2>
       <p class="section-sub">
         All results below were measured on fresh AWS EC2 instances (<code>us-east-1</code>, swap disabled) with completely untuned
-        default settings (<code>tuned = "no"</code>, zero query-result caching, full per-query server restart + OS page-cache drop for ClickBench True-Cold 2.a).
+        default settings (<code>tuned = "no"</code>, zero query-result caching, RAM-only intermediate caches wiped on restart, full per-query server restart + OS page-cache drop for ClickBench True-Cold 2.a).
         See <a href="benchmarks/index.html">Full Benchmarks &amp; Reproducibility</a> for complete methodology and head-to-head baselines.
       </p>
       <div class="table-wrap">

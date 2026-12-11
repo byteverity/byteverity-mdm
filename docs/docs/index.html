@@ -119,7 +119,7 @@ openssl pkeyutl -verify -pubin -inkey BYTEVERITY_RELEASE_PUBKEY.pem \
   --spill-dir /var/tmp/mdm_spill \
   --socket /tmp/mdm_server.sock \
   --threads "$(nproc)"</code></pre>
-    <p>Optional environment variables: <code>MDM_QUERY_TIMEOUT_MS</code> (per-query server deadline in ms; default unlimited). Optional flag <code>--ram-budget-mib</code> overrides automatic physical/cgroup RAM detection when desired (left unset in all default/untuned benchmarks).</p>
+    <p>Optional environment variables: <code>MDM_QUERY_TIMEOUT_MS</code> (per-query server deadline in ms; default <code>300000</code> ms = 5 minutes; set <code>0</code> to disable), <code>MDM_LOAD_AGG_SHORTCUTS</code> (default <code>0</code> in <code>v6.0-m4.2.1</code>), and <code>MDM_CR_ALL</code> / <code>MDM_CR_EPOCH_IR</code> / <code>MDM_CR_FAMILY_CACHE</code> (RAM-only MVCC-epoch-invalidated intermediate predicate/condition caches, default <code>1</code>, wiped on server restart; set <code>MDM_CR_ALL=0</code> to disable). Optional flag <code>--ram-budget-mib</code> overrides automatic physical/cgroup RAM detection when desired (left unset in all default/untuned benchmarks).</p>
 
     <h2 id="client">5. Querying with <code>mdm60-client</code></h2>
     <p><code>mdm60-client</code> streams full, unclipped tab-separated (TSV) results to <code>stdout</code> in <code>O(1)</code> client RAM (64 KiB chunks) and prints exact end-to-end execution wall time in fractional seconds to <code>stderr</code>.</p>

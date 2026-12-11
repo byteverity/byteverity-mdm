@@ -31,10 +31,11 @@ Software ("Customer" or "Evaluator").
 following stripped proprietary object-code binaries and shared libraries
 distributed via official ByteVerity GitHub Releases:
   mdm60-server, mdm60-client, and mdm60-compile (Linux x86_64 and ARM64)
-  distributed under byteverity/byteverity-mdm Release v6.0-m4.2.
+  distributed under byteverity/byteverity-mdm Release v6.0-m4.2 and all
+  v6.0-m4.2.x maintenance releases (including Release v6.0-m4.2.1).
 
 It does not grant rights to any other ByteVerity product, source code, GPU
-kernel source, formal proof source, or future release by implication.
+kernel source, formal proof source, or later minor/major release by implication.
 
 1.3 Separate MIT-Licensed Components. All benchmark harnesses, comparison runners, SQL files, adapters, install scripts, IPC wrappers, and documentation in this repository are separately licensed under the MIT License (LICENSE-MIT).
 Those open-source components are governed solely by LICENSE-MIT. Nothing in
@@ -109,7 +110,9 @@ self-service public tiers:
       automated public benchmark suites (such as ClickBench, TPC-H derived
       suites, Star Schema Benchmark, VectorDBBench, ANN-Benchmarks, rebar,
       DOTmark, and Silesia/lzbench methodologies) may download, install,
-      execute, verify, audit correctness, test security on their own isolated
+      execute, verify, audit correctness, inspect external runtime behavior
+      (including timings, execution plans, generated files, and answers to
+      modified queries or datasets), test security on their own isolated
       systems, and run reproducible public or internal benchmarks and
       controlled proofs of concept.
   (b) Maximum Duration: Up to ninety (90) days per organization/project for
