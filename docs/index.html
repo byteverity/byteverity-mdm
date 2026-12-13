@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ByteVerity MDM v6.0 — Memory-Bounded, 0.0-ULP Deterministic Analytical SQL Engine</title>
-  <meta name="description" content="ByteVerity MDM v6.0 is a portable C++20 analytical SQL server with kernel-reconciled memory bounds, zero-swap out-of-core execution, 11.4x compression, and formally verified 0.0-ULP parallel floating-point aggregation.">
+  <title>ByteVerity MDM v6.0 (M4.5) — Bounded-Memory SQL, S3 Iceberg Lakehouse &amp; Autonomous WAN Sync</title>
+  <meta name="description" content="ByteVerity MDM v6.0 (v6.0-m4.5) is a ~4 MB portable C++20 engine combining bounded-memory analytical SQL, native S3/Parquet/Iceberg v2 Lakehouse queries with pooled TLS 1.3, and autonomous encrypted Edge-to-HQ WAN reconciliation.">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -27,39 +27,40 @@
 <main>
   <div class="hero">
     <div class="container">
-      <div class="eyebrow"><span class="dot"></span> Release v6.0 (M4.2) &middot; Linux x86_64 &amp; ARM64 &middot; Ed25519 Signed</div>
-      <h1>Billion-Row Analytical SQL Inside Hard Memory Bounds &mdash; With Zero OOMs and 0.0-ULP Exact Math.</h1>
+      <div class="eyebrow"><span class="dot"></span> Release v6.0-m4.5 &middot; Linux x86_64 &amp; ARM64 &middot; Ed25519 Signed &middot; 4.1 MB</div>
+      <h1>Bounded-Memory SQL, Native S3 Iceberg Lakehouse &amp; Autonomous Edge-to-HQ WAN Sync &mdash; In One 4 MB Binary Suite.</h1>
       <p class="lead">
-        <strong>ByteVerity MDM v6.0</strong> is a self-contained ~3 MB C++20 columnar SQL server with WAL/MVCC durability,
-        kernel-reconciled physical memory governance (<code>MemoryLedger</code>), multi-table joins, concurrent serving,
-        and formally verified permutation-invariant <code>0.0 ULP</code> parallel floating-point aggregation.
+        <strong>ByteVerity MDM v6.0 (<code>v6.0-m4.5</code>)</strong> is a self-contained C++20 engine uniting kernel-reconciled
+        analytical SQL (<code>MemoryLedger</code>, <code>0.0-ULP</code> parallel math, WAL/MVCC), direct zero-ingest
+        <strong>Apache Parquet &amp; Iceberg v2</strong> queries over <code>s3://</code> / <code>https://</code> with pooled TLS 1.3,
+        and <strong>autonomous 3-tier encrypted Edge-to-HQ WAN reconciliation</strong> with cryptographic receipts.
       </p>
       <div class="cta-row">
-        <a class="btn primary" href="downloads/index.html">Download v6.0 Binaries</a>
+        <a class="btn primary" href="downloads/index.html">Install v6.0-m4.5</a>
         <a class="btn" href="docs/index.html">Read Documentation</a>
-        <a class="btn" href="benchmarks/index.html">AWS Benchmark Receipts</a>
+        <a class="btn" href="benchmarks/index.html">Live AWS Qualification</a>
       </div>
 
       <div class="kpi-grid">
         <div class="kpi-card">
+          <div class="kpi-val">1.22&ndash;3.40&times;</div>
+          <div class="kpi-label">Faster Than DuckDB on Live S3</div>
+          <div class="kpi-note">5/5 bit-exact on AWS S3 <code>hits_0..9</code> (1.22 GB, 10M rows) &middot; <strong>708 ms</strong> sweep, <strong>99.93% wire saved</strong>, 33.6 MiB RSS</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">3 Continents</div>
+          <div class="kpi-label">60-Store Jepsen WAN Chaos PASS</div>
+          <div class="kpi-note">Virginia HQ + Frankfurt + Mumbai &middot; 10-min <code>iptables DROP</code>, 8% loss, <code>pkill -9</code> HQ/Regional, MITM 403 &middot; <strong>5.2 MiB HQ RSS, 0-ULP</strong></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">177,831 Qs</div>
+          <div class="kpi-label">Multi-Arch Endurance &amp; ASan</div>
+          <div class="kpi-note">0 errors, 0 crashes, 0 leaks across ARM64 Graviton (<strong>99.9988%</strong> TLS reuse), <code>c6a.4xlarge</code> &amp; local ASan/UBSan + 514/514 fuzz</div>
+        </div>
+        <div class="kpi-card">
           <div class="kpi-val">300 / 300 ok</div>
-          <div class="kpi-label">ClickBench Blind 1B Challenger</div>
-          <div class="kpi-note">0 restarts, 0 timeouts, 294/294 validated exact, 14.74 GiB VmHWM, 0 B swap &middot; <strong>PASS (5.13&times; widening)</strong></div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-val">2.16 s hot</div>
-          <div class="kpi-label">ClickBench 43 on ARM64 Graviton4</div>
-          <div class="kpi-note">100M rows &middot; 5.77 GiB on disk (11.4&times; compression) &middot; 0.00 GB spill &middot; 10.72 QPS (10W)</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-val">22 / 22 in 4 GiB</div>
-          <div class="kpi-label">TPC-H Derived SF100 (866M rows)</div>
-          <div class="kpi-note">1.92&ndash;1.95 GiB peak VmHWM, 0 cgroup stalls, 0 B swap on both AMD64 &amp; ARM64 (8G: 51.5 s hot)</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-val">0.0 ULP</div>
-          <div class="kpi-label">Deterministic Parallel Float Math</div>
-          <div class="kpi-note">Permutation-invariant binary64 SUM/AVG &amp; exact 128-bit DECIMAL across 1&ndash;16 threads</div>
+          <div class="kpi-label">ClickBench 1B &amp; TPC-H SF100</div>
+          <div class="kpi-note">Zero OOM / zero swap from <strong>2 GiB</strong> <code>t3a.small</code> to 1B rows (<code>c6a.4xlarge</code>) &middot; 22/22 SF100 in 4 GiB &middot; <code>0.0 ULP</code></div>
         </div>
       </div>
     </div>
@@ -67,59 +68,64 @@
 
   <section>
     <div class="container">
-      <h2>Why ByteVerity MDM v6.0 Exists</h2>
+      <h2>One 4 MB Engine Replacing Four Separate Data Systems</h2>
       <p class="section-sub">
-        Modern analytical teams routinely pay for 64&ndash;256 GiB cloud instances or distributed warehouses for datasets under 1 billion rows&mdash;not because they have petabytes,
-        but because conventional OLAP engines over-allocate memory, OOM under low-RAM concurrency, compress poorly, and accumulate non-deterministic floating-point drift across parallel threads.
+        Organizations routinely stitch together an analytical warehouse, a cloud lakehouse query engine, CDC/replication pipelines,
+        and audit verification tooling&mdash;paying for oversized cloud clusters just to keep data moving and prevent OOMs.
+        ByteVerity MDM v6.0 unifies all four inside a single dependency-free native C++20 binary suite.
       </p>
       <div class="card-grid">
         <div class="card">
-          <h3>1. Kernel-Reconciled Memory Bounds</h3>
+          <h3>1. Native S3 / Parquet / Iceberg v2 Lakehouse</h3>
           <p>
-            Every operator, hash table, bloom filter, spill buffer, and file mapping is governed by a hierarchical
+            Query and export <strong>Apache Parquet</strong> (Snappy/ZSTD) and <strong>Apache Iceberg v2</strong> (time-travel,
+            position &amp; equality deletes, snapshots) directly over local disk, <code>s3://</code>, and <code>https://</code>
+            with column projection, row-group pruning, pooled TLS 1.3 keep-alive (<code>dlopen</code>, zero OpenSSL <code>DT_NEEDED</code>),
+            parallel coalesced range-GET prefetch, <code>ListObjectsV2</code> globs, and parallel S3 multipart upload with auto-abort.
+          </p>
+        </div>
+        <div class="card">
+          <h3>2. Autonomous Encrypted Edge-to-HQ WAN Mesh</h3>
+          <p>
+            Edge stores execute local transactions with zero WAN dependency through multi-day blackouts and continuously
+            reconcile via <strong>X25519 + ChaCha20-Poly1305 + Ed25519</strong> algebraic Z-set capsules. HQ reports
+            <strong>4-valued epistemic completeness</strong> (<code>EXACT_COMPLETE</code>, <code>PROVISIONAL_INCOMPLETE</code>,
+            <code>CONFLICT_BLOCKED</code>, <code>GAP_OR_TAMPER_REJECTED</code>), exports durable WAL directly to Iceberg v2,
+            and emits independently verifiable <code>.mdmrec</code> &amp; MIT <code>.bvcert</code> receipts.
+          </p>
+        </div>
+        <div class="card">
+          <h3>3. Kernel-Reconciled Memory Bounds</h3>
+          <p>
+            Every operator, hash table, streaming aggregator, spill buffer, and file mapping is governed by a hierarchical
             <code>MemoryLedger</code> with adaptive slot admission. <code>PRAGMA MEMORY_RECONCILE</code> verifies internal
             accounting directly against Linux <code>/proc/&lt;pid&gt;/smaps_rollup</code> within &plusmn;32 MiB
             (<code>untracked_mmap_count = 0</code>, <code>0 B</code> swap).
           </p>
         </div>
         <div class="card">
-          <h3>2. 11.4&times; Canonical Quotient Compression</h3>
+          <h3>4. 11.4&times; Compression &amp; 0.0-ULP Exact Math</h3>
           <p>
-            <code>mdm60-compile</code> streams Parquet directly into an order-preserving two-level Global Canonical Quotient
-            container (<code>.mdm50</code>) with per-stripe zone maps and sub-block trigram witnesses. ClickBench 100M
-            (70.2 GB logical / 14.8 GB Parquet) shrinks to <strong>5.77 GiB</strong> on disk using ~1.2 GiB compile RAM.
+            <code>mdm60-compile</code> streams Parquet into compact <code>.mdm50</code> containers (ClickBench 100M shrinks from
+            70.2 GB logical to <strong>5.77 GiB</strong>). Parallel <code>DOUBLE</code> aggregations execute via a formally verified
+            permutation-invariant banded dyadic accumulator alongside exact <code>__int128</code> decimals&mdash;<code>0.0 ULP</code>
+            across 1&ndash;16 threads.
           </p>
         </div>
         <div class="card">
-          <h3>3. Formally Verified 0.0-ULP Exactness</h3>
+          <h3>5. Portable Dual-Architecture Single Suite</h3>
           <p>
-            Parallel <code>DOUBLE</code> aggregations execute via an exact banded dyadic accumulator (associative and
-            commutative across arbitrary thread schedules) alongside exact <code>__int128</code> fixed-point decimals&mdash;surviving
-            catastrophic cancellation (<code>+1e16, 200k &times; 1.0, -1e16</code>) with zero rounding drift without dropping to <code>threads = 1</code>.
+            Ships as a ~4 MB Ed25519-signed bundle for <code>linux-x86_64</code> (<code>-march=x86-64-v3</code>, verified
+            <code>ZMM=0</code>) and <code>linux-arm64</code> (<code>ARMv8.2-A</code> / AWS Graviton). Links only standard
+            <code>libc</code> / <code>libm</code> / <code>libstdc++</code>&mdash;zero JVM, zero Python, zero Arrow/libcurl/OpenSSL <code>DT_NEEDED</code>.
           </p>
         </div>
         <div class="card">
-          <h3>4. Unified HSAP: Scans, Joins &amp; Concurrency</h3>
+          <h3>6. From $14/mo Edge Nodes to Billion-Row Servers</h3>
           <p>
-            Not a single-table log scanner: the same untuned binary executes ClickBench 43, ClickBench Blind 1B (4 concurrent
-            workers), TPC-H derived SF100 8-table joins down to 4 GiB RAM, SSB SF1, WAL/MVCC durable updates, and 10-worker
-            concurrent serving bursts with zero query-result caching (RAM-only block LRU and MVCC-epoch intermediate predicate/condition caches are wiped on restart and configurable via <code>MDM_CR_ALL=0</code>).
-          </p>
-        </div>
-        <div class="card">
-          <h3>5. Portable Dual-Architecture Single Binary</h3>
-          <p>
-            Ships as a ~3 MB Ed25519-signed release tarball for <code>linux-x86_64</code> (<code>-march=x86-64-v3</code>,
-            zero AVX-512 instructions) and <code>linux-arm64</code> (<code>ARMv8.2-A</code> / AWS Graviton4). Zero JVM,
-            zero Python runtime dependency, zero external coordinator daemon.
-          </p>
-        </div>
-        <div class="card">
-          <h3>6. Runs From $14/mo Edge VMs to Billion-Row Nodes</h3>
-          <p>
-            Executes 100M-row ClickBench 43/43 cleanly on a 2 GiB <code>t3a.small</code> ($13.72/mo compute) with 1.20 GiB
-            peak RAM, TPC-H SF100 on 4 GiB, and 1,000,000,000 rows &times; 4 concurrent workers on a single 32 GiB
-            <code>c6a.4xlarge</code> at 14.74 GiB peak RAM.
+            Survives 100M-row ClickBench 43/43 on a 2 GiB <code>t3a.small</code> (1.20 GiB peak RAM), TPC-H SF100 on 4 GiB,
+            1B rows &times; 4 concurrent workers on 32 GiB <code>c6a.4xlarge</code> (14.74 GiB peak), and 60 autonomous global
+            retail stores reconciling across 3 continents on 5.2 MiB HQ RSS.
           </p>
         </div>
       </div>
@@ -128,96 +134,87 @@
 
   <section>
     <div class="container">
-      <h2>Verified AWS Qualification Snapshot (Untuned, Zero Swap)</h2>
+      <h2>Verified AWS Qualification Snapshot (Zero Swap)</h2>
       <p class="section-sub">
-        All results below were measured on fresh AWS EC2 instances (<code>us-east-1</code>, swap disabled) with completely untuned
-        default settings (<code>tuned = "no"</code>, zero query-result caching, RAM-only intermediate caches wiped on restart, full per-query server restart + OS page-cache drop for ClickBench True-Cold 2.a).
-        See <a href="benchmarks/index.html">Full Benchmarks &amp; Reproducibility</a> for complete methodology and head-to-head baselines.
+        All results below were measured on fresh AWS EC2 instances (<code>us-east-1</code>, <code>eu-central-1</code>, <code>ap-south-1</code>; swap disabled).
+        See <a href="benchmarks/index.html">Full Benchmarks &amp; Qualification Receipts</a> for per-query tables, methodology, and head-to-head baselines.
       </p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Benchmark &amp; Scale</th>
-              <th>AWS Instance</th>
+              <th>Workload &amp; Scale</th>
+              <th>AWS Infrastructure</th>
               <th>Completion</th>
-              <th class="num">Cold Sum</th>
-              <th class="num">Hot Sum</th>
-              <th class="num">Peak VmHWM</th>
-              <th class="num">Disk / Spill</th>
-              <th>Status</th>
+              <th class="num">Latency / Time</th>
+              <th class="num">Peak RSS / HWM</th>
+              <th class="num">Wire / Disk</th>
+              <th>Verified Status</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>ClickBench Official 43</strong> (100M rows)</td>
+              <td><strong>Live AWS S3 Lakehouse vs DuckDB v2.0.1</strong> (<code>v6.0-m4.5</code>, 1.22 GB / 10M rows)</td>
+              <td><code>c6a.4xlarge</code> (AMD64, <code>us-east-1</code>)</td>
+              <td class="good">5 / 5 bit-exact</td>
+              <td class="num good">33.7&ndash;131.4 ms (10-file: 708 ms)</td>
+              <td class="num">33.64 MiB</td>
+              <td class="num good">863.8 KB (99.93% saved)</td>
+              <td><span class="badge">1.22&ndash;3.40&times; vs DuckDB</span></td>
+            </tr>
+            <tr>
+              <td><strong>Native ARM64 Graviton Lakehouse Soak</strong> (<code>v6.0-m4.5</code>, 8T, 38.1 min)</td>
+              <td><code>c7g.2xlarge</code> (ARM64, <code>us-east-1</code>)</td>
+              <td class="good">61,845 / 61,845</td>
+              <td class="num good">10-file S3: 770.8 ms</td>
+              <td class="num good">42.85 MiB (flat)</td>
+              <td class="num good">99.9988% TLS reuse</td>
+              <td><span class="badge">0 err &middot; 0 leaks</span></td>
+            </tr>
+            <tr>
+              <td><strong>3-Continent 60-Store Jepsen WAN Chaos</strong> (<code>v6.0-m4.5</code>, 6 chaos classes)</td>
+              <td>Virginia HQ + Frankfurt (93 ms) + Mumbai (195 ms)</td>
+              <td class="good">6 / 6 epochs</td>
+              <td class="num good">Blackout heal 2.8&ndash;6.0 s</td>
+              <td class="num good">5.20 MiB HQ (4 FDs)</td>
+              <td class="num good">118.2 KB total</td>
+              <td><span class="badge">0-ULP &middot; MITM 403 &middot; .bvcert</span></td>
+            </tr>
+            <tr>
+              <td><strong>ClickBench 43 Zero-Regression + 16T Scale Soak</strong> (<code>v6.0-m4.5</code>)</td>
               <td><code>c6a.4xlarge</code> (AMD64, 32G)</td>
-              <td>43 / 43</td>
-              <td class="num">18.55 s <small>(2.a)</small></td>
-              <td class="num good">3.58 s</td>
-              <td class="num">4,245 MiB</td>
-              <td class="num">5.77 GiB / 0.00 GB</td>
-              <td><span class="badge">2.67&times; vs CH</span></td>
+              <td class="good">43/43 + 88,622 Qs</td>
+              <td class="num good">309.3 ms (0.99&times; vs m4.2.2)</td>
+              <td class="num good">96.9 MiB (HWM 106)</td>
+              <td class="num">26 &rarr; 26 FDs</td>
+              <td><span class="badge">0 err &middot; 0 regression</span></td>
             </tr>
             <tr>
-              <td><strong>ClickBench Official 43</strong> (100M rows)</td>
-              <td><code>c8g.4xlarge</code> (ARM64, 32G)</td>
-              <td>43 / 43</td>
-              <td class="num">12.99 s <small>(2.a)</small></td>
-              <td class="num good">2.19 s</td>
-              <td class="num">4,245 MiB</td>
-              <td class="num">5.77 GiB / 0.00 GB</td>
-              <td><span class="badge">10.72 QPS (10W)</span></td>
+              <td><strong>ClickBench Official 43</strong> (100M rows, untuned)</td>
+              <td><code>c8g.4xlarge</code> (ARM64) &amp; <code>t3a.small</code> (2G)</td>
+              <td class="good">43 / 43 each</td>
+              <td class="num good">2.16 s hot / 138.1 s (2G)</td>
+              <td class="num">4,245 / 1,228 MiB</td>
+              <td class="num">5.77 GiB (11.4&times;)</td>
+              <td><span class="badge">10.72 QPS &middot; 0 OOM (2G)</span></td>
             </tr>
             <tr>
-              <td><strong>ClickBench Official 43</strong> (100M rows)</td>
-              <td><code>c6a.large</code> (AMD64, 4G)</td>
-              <td>43 / 43</td>
-              <td class="num">122.47 s <small>(2.a)</small></td>
-              <td class="num good">81.63 s</td>
-              <td class="num">1,350 MiB</td>
-              <td class="num">5.77 GiB / 0.00 GB</td>
-              <td><span class="badge">129/129 10W</span></td>
-            </tr>
-            <tr>
-              <td><strong>ClickBench Official 43</strong> (100M rows)</td>
-              <td><code>t3a.small</code> (AMD64, 2G)</td>
-              <td>43 / 43</td>
-              <td class="num">152.51 s</td>
-              <td class="num good">138.07 s</td>
-              <td class="num">1,228 MiB</td>
-              <td class="num">5.77 GiB / 1.21 GB</td>
-              <td><span class="badge">0 OOM &middot; 0 swap</span></td>
-            </tr>
-            <tr>
-              <td><strong>ClickBench Blind 1B Challenger</strong> (1B rows, 4W &times; 3 &times; 100Q)</td>
+              <td><strong>ClickBench Blind 1B Challenger</strong> (1B rows, 4W &times; 300Q)</td>
               <td><code>c6a.4xlarge</code> (AMD64, 32G)</td>
               <td class="good">300 / 300 ok</td>
-              <td class="num">6,590.5 s total</td>
-              <td class="num good">5.13&times; widening</td>
+              <td class="num">6,590.5 s (m4.2.2: 3.85&times; wide)</td>
               <td class="num">14.74 GiB</td>
-              <td class="num">85.59 GB / 0 swap</td>
+              <td class="num">85.6 GB / 0 swap</td>
               <td><span class="badge">CHALLENGER PASS</span></td>
             </tr>
             <tr>
-              <td><strong>TPC-H Derived SF100*</strong> (866M rows, 8G)</td>
+              <td><strong>TPC-H Derived SF100*</strong> (866M rows, 8G &amp; 4G)</td>
               <td><code>c8g.4xlarge</code> (ARM64) / <code>c6a.4xlarge</code></td>
-              <td>22 / 22 each</td>
-              <td class="num">73.6 s / 99.5 s</td>
-              <td class="num good">51.5 s / 67.0 s</td>
-              <td class="num">2,345 / 2,341 MiB</td>
-              <td class="num">20.22 GiB / 3.60 GB</td>
-              <td><span class="badge">C&times;R 0.52 / 0.88</span></td>
-            </tr>
-            <tr>
-              <td><strong>TPC-H Derived SF100*</strong> (866M rows, 4G)</td>
-              <td><code>c8g.4xlarge</code> (ARM64) / <code>c6a.4xlarge</code></td>
-              <td>22 / 22 each</td>
-              <td class="num">167.1 s / 171.4 s</td>
-              <td class="num good">164.5 s / 167.2 s</td>
-              <td class="num">1,995 / 1,966 MiB</td>
-              <td class="num">20.22 GiB / 3.57 GB</td>
-              <td><span class="badge">0 cgroup stalls</span></td>
+              <td class="good">88 / 88 exact</td>
+              <td class="num good">51.5 s hot (8G ARM64)</td>
+              <td class="num">1.95&ndash;2.35 GiB</td>
+              <td class="num">20.22 GiB / 0 swap</td>
+              <td><span class="badge">C&times;R 0.52 (8.77&times; vs DuckDB)</span></td>
             </tr>
           </tbody>
         </table>
@@ -230,27 +227,25 @@
 
   <section>
     <div class="container">
-      <h2>60-Second Quickstart</h2>
-      <p class="section-sub">Download, cryptographically verify, compile any Parquet file, and serve SQL in under a minute on Ubuntu 24.04+ (<code>x86_64</code> or <code>aarch64</code>).</p>
-<pre><code># 1. Download &amp; verify (auto-detects x86_64 / arm64)
-ARCH=$(uname -m | sed 's/aarch64/arm64/')
-curl -fsSLO "https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.2/byteverity-mdm-v6.0-linux-${ARCH}.tar.gz"
-curl -fsSLO "https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.2/byteverity-mdm-v6.0-linux-${ARCH}.tar.gz.sha256"
-sha256sum -c "byteverity-mdm-v6.0-linux-${ARCH}.tar.gz.sha256"
-tar -xzf "byteverity-mdm-v6.0-linux-${ARCH}.tar.gz"
-cd "byteverity-mdm-v6.0-linux-${ARCH}"
+      <h2>30-Second Quickstart</h2>
+      <p class="section-sub">Install with automatic SHA-256 + Ed25519 verification on Ubuntu 24.04+ (<code>x86_64</code> or <code>aarch64</code>), test encrypted Edge-to-HQ WAN sync, and query live AWS S3 Parquet directly.</p>
+<pre><code># 1. Verified single-line install (auto-detects x86_64 / arm64, verifies SHA-256 + Ed25519)
+curl -fsSL https://byteverity.github.io/byteverity-mdm/install.sh | bash
+export PATH="$HOME/.byteverity-mdm/bin:$PATH"
 
-# 2. Verify Ed25519 signature against ByteVerity's release public key
-openssl pkeyutl -verify -pubin -inkey BYTEVERITY_RELEASE_PUBKEY.pem \
-  -rawin -in SHA256SUMS.txt -sigfile SHA256SUMS.txt.sig
+# 2. Run the autonomous 16-store encrypted Edge-to-HQ WAN reconciliation demo
+mdm demo --stores 16
 
-# 3. Compile Parquet -&gt; .mdm50 &amp; run SQL
-./bin/mdm60-compile --parquet hits.parquet --out hits.mdm50 \
-  --date-cols EventDate --timestamp-cols EventTime,ClientEventTime,LocalEventTime
-./bin/mdm60-server --mdm hits.mdm50 --table hits \
-  --wal-dir ./wal --spill-dir ./spill --socket /tmp/mdm.sock &amp;
-./bin/mdm60-client --socket /tmp/mdm.sock --sql "SELECT COUNT(*) FROM hits"
-./bin/mdm60-client --socket /tmp/mdm.sock --sql "PRAGMA MEMORY_RECONCILE"</code></pre>
+# 3. Query live public AWS S3 Parquet directly (no pre-load; pooled TLS 1.3 + column projection)
+mkdir -p /tmp/mdm_wal /tmp/mdm_spill
+mdm60-server --wal-dir /tmp/mdm_wal --spill-dir /tmp/mdm_spill \
+  --socket /tmp/mdm.sock --pidfile /tmp/mdm.pid --threads "$(nproc)" &amp;
+sleep 1
+mdm sql --socket /tmp/mdm.sock \
+  "SELECT RegionID, COUNT(*) AS cnt, SUM(AdvEngineID) AS adv
+   FROM read_parquet('https://datasets.clickhouse.com/hits_compatible/athena_partitioned/hits_0.parquet')
+   GROUP BY RegionID ORDER BY cnt DESC LIMIT 5"
+mdm sql --socket /tmp/mdm.sock "PRAGMA MEMORY_RECONCILE"</code></pre>
     </div>
   </section>
 
@@ -258,16 +253,18 @@ openssl pkeyutl -verify -pubin -inkey BYTEVERITY_RELEASE_PUBKEY.pem \
     <div class="container">
       <h2>Honest Architectural Scope &amp; Trade-Offs</h2>
       <div class="callout">
-        <strong>Where ByteVerity MDM v6.0 excels:</strong> Repeated analytical workloads, dashboards, concurrent multi-tenant serving,
-        low-RAM/edge containers (2&ndash;32 GiB), regulated financial/scientific analytics requiring <code>0.0 ULP</code> deterministic math,
-        and single-node workloads from tens of millions to 1B+ rows.
+        <strong>Where ByteVerity MDM v6.0 (<code>v6.0-m4.5</code>) excels:</strong> Autonomous distributed edge/retail/branch fleets
+        reconciling cleanly to HQ + Apache Iceberg v2 through WAN outages, direct low-RAM S3/Parquet/Iceberg analytical queries,
+        bounded-memory edge &amp; cloud serving (2&ndash;32 GiB, zero OOM/swap), and regulated workloads requiring <code>0.0 ULP</code>
+        deterministic math and cryptographically verifiable reconciliation receipts.
       </div>
       <div class="callout warn-box">
         <strong>Where other engines remain the right choice today:</strong>
-        (1) <em>Multi-petabyte distributed lakehouses:</em> MDM v6.0 is a single-node scale-up engine today (not yet a multi-node MPP cluster).
-        (2) <em>One-shot throwaway Parquet scans:</em> Building a compressed <code>.mdm50</code> container takes a one-time ingest step (~138&ndash;182 s for 100M rows);
-        if a Parquet file is queried only once and discarded, zero-ingest Parquet readers win time-to-first-answer.
-        (3) <em>SQL wire protocol:</em> MDM v6.0 serves over a fast streaming Unix domain socket (<code>mdm60-client</code>); native PostgreSQL wire-protocol transport is planned for a future release.
+        (1) <em>Multi-petabyte distributed MPP query shuffle:</em> MDM reconciles autonomous nodes into consolidated HQ &amp; open
+        Iceberg v2 tables rather than scattering a single ad-hoc SQL join across hundreds of tightly coupled MPP compute workers.
+        (2) <em>PostgreSQL wire protocol / BI drivers:</em> MDM currently serves SQL over a fast streaming Unix domain socket
+        (<code>mdm sql</code> / <code>mdm60-client</code>) and WAN sync over HTTP/AEAD envelopes; native PostgreSQL wire-protocol transport is planned next.
+        (3) <em>Massive single-box ClickBench 1B reference hardware:</em> Upstream ClickBench category decisions use <code>c6a.metal</code> (192 vCPU / 384 GiB); MDM v6.0 has so far been tuned and validated primarily for 2&ndash;32 GiB machines.
       </div>
     </div>
   </section>

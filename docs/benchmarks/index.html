@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Benchmarks &amp; AWS Verification &mdash; ByteVerity MDM v6.0</title>
-  <meta name="description" content="Complete AWS EC2 qualification results for ByteVerity MDM v6.0 (M4.2): ClickBench Official 43 across 4 SKUs, ClickBench Blind 1B Randomized Challenger PASS, and TPC-H Derived SF100 on AMD64 & ARM64.">
+  <title>Benchmarks &amp; AWS Qualification &mdash; ByteVerity MDM v6.0 (v6.0-m4.5)</title>
+  <meta name="description" content="Complete AWS EC2 qualification results for ByteVerity MDM v6.0 (v6.0-m4.5 + v6.0-m4.2.x): Live S3 Lakehouse vs DuckDB v2.0.1, 3-Continent 60-Store Jepsen WAN Chaos, ARM64 Graviton endurance, ClickBench 43 &amp; Blind 1B Challenger, and TPC-H Derived SF100.">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
@@ -24,11 +24,63 @@
 <main>
   <section style="padding-top:48px;">
     <div class="container">
-      <h1>AWS Benchmark &amp; Verification Report (v6.0 M4.2)</h1>
+      <h1>AWS Benchmark &amp; Qualification Report (v6.0-m4.5 &amp; M4.2.x)</h1>
       <p class="lead">
-        All external results were collected on stock Ubuntu 24.04 AWS EC2 instances (<code>us-east-1</code>, <code>swapoff -a</code>)
-        running untuned <strong>ByteVerity MDM v6.0 (M4.2)</strong> binaries (<code>tuned = "no"</code>, zero query-result caching, zero primary-key sorting).
+        All external results were collected on fresh Ubuntu 24.04 AWS EC2 instances (<code>us-east-1</code>, <code>eu-central-1</code>, <code>ap-south-1</code>; <code>swapoff -a</code>)
+        running Ed25519-signed <strong>ByteVerity MDM v6.0</strong> binaries with untuned default settings.
       </p>
+
+      <h2>0. Live <code>v6.0-m4.5</code> Multi-Continent &amp; S3 Lakehouse Qualification (AWS + Sanitizers)</h2>
+      <p class="section-sub">
+        Validated across 5 live AWS instances in 3 continents (<code>c6a.4xlarge</code>, <code>c7g.2xlarge</code> ARM64, <code>c6a.xlarge</code> Virginia HQ,
+        and <code>t3a.medium</code> Frankfurt &amp; Mumbai hubs) plus local ASan+UBSan+LSan and randomized differential fuzzing:
+        <strong>177,831</strong> sustained multi-threaded queries with <strong>0 errors, 0 crashes, 0 memory/FD leaks</strong>, and <strong>514/514</strong>
+        differential SQL exact parity vs official DuckDB <code>v2.0.1</code> (plus <strong>45/45</strong> corrupt-file &amp; mid-stream TCP-RST chaos tests with 0 crashes).
+      </p>
+
+      <h3>0.1 Live Public AWS S3 Parquet Queries vs Official DuckDB <code>v2.0.1</code> (<code>c6a.4xlarge</code>, <code>us-east-1</code>)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Live AWS S3 Query (<code>hits_0..9.parquet</code>, 122 MB each)</th>
+              <th class="num">MDM <code>v6.0-m4.5</code> Warm</th>
+              <th class="num">Official DuckDB <code>v2.0.1</code></th>
+              <th class="num">Speedup</th>
+              <th class="num">Bytes Downloaded</th>
+              <th>Parity</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>hits0_top5_region</code> (GROUP BY + ORDER + LIMIT)</td><td class="num good">130.39 ms</td><td class="num">333.43 ms</td><td class="num good">2.56&times;</td><td class="num">342 KB (0 TLS)</td><td class="good">BIT-EXACT</td></tr>
+            <tr><td><code>hits0_filter_region229</code> (predicate + agg)</td><td class="num good">131.39 ms</td><td class="num">161.47 ms</td><td class="num good">1.23&times;</td><td class="num">3.20 MB (0 TLS)</td><td class="good">BIT-EXACT</td></tr>
+            <tr><td><code>hits0_count_meta</code> (footer metadata pushdown)</td><td class="num good">33.71 ms</td><td class="num">114.76 ms</td><td class="num good">3.40&times;</td><td class="num">65.5 KB (0 TLS)</td><td class="good">BIT-EXACT</td></tr>
+            <tr><td><code>hits5_top5_os</code> (multi-file pooled reuse)</td><td class="num good">118.69 ms</td><td class="num">144.97 ms</td><td class="num good">1.22&times;</td><td class="num">187 KB (0 TLS)</td><td class="good">BIT-EXACT</td></tr>
+            <tr><td><code>hits9_filter_mobile</code> (selective filter + agg)</td><td class="num good">66.59 ms</td><td class="num">203.08 ms</td><td class="num good">3.05&times;</td><td class="num">118 KB (0 TLS)</td><td class="good">BIT-EXACT</td></tr>
+            <tr><td><strong>10-File Sweep (<code>hits_0..9</code>, 1.22 GB, 10M rows)</strong></td><td class="num good">708.06 ms (x86) / 770.8 ms (ARM64)</td><td class="num">&mdash;</td><td class="num good">99.93% wire saved</td><td class="num good">863.8 KB total</td><td class="good">33.6 / 23.0 MiB HWM</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>0.2 3-Continent, 60-Store Jepsen WAN Chaos &amp; Multi-Architecture Endurance</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Qualification Stream</th>
+              <th>Hardware / Topology</th>
+              <th>Injected Faults / Workload</th>
+              <th>Verified Outcome</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Stream A: 3-Continent 60-Store WAN</strong></td><td>Virginia HQ (<code>c6a.xlarge</code>) + Frankfurt 30 stores (93.3 ms RTT) + Mumbai 30 stores (194.8 ms RTT)</td><td>10-min Mumbai <code>iptables DROP</code> + 31 stale-catalog conflicts, Frankfurt <code>iptables DROP</code>, 8% kernel random packet loss on both oceans, <code>pkill -9</code> HQ &amp; Regional crash storms, public MITM probes</td><td class="good">6/6 epochs PASS, <strong>0-ULP</strong> oracle every epoch, HQ RSS 5.04&ndash;5.20 MiB (4 FDs), 3 chained HQ Iceberg v2 snapshots queried via SQL, <code>mdm-conv-verify</code> RC=0, MIT <code>bv-cert-verify</code> RC=0 (1-byte tamper RC=40), MITM 403</td></tr>
+            <tr><td><strong>Stream B: Native ARM64 Graviton Soak</strong></td><td>AWS <code>c7g.2xlarge</code> (<code>aarch64</code>, 8T, 38.1 min)</td><td>Mixed S3 Iceberg v2, Parquet globs, S3 multipart, local <code>.mdm50</code> &amp; live AWS S3 via <code>dlopen</code> <code>libssl.so.3:arm64</code></td><td class="good"><strong>61,845 queries, 0 errors</strong>, <strong>664,962</strong> TLS keep-alive reuses over 8 handshakes (<strong>99.9988%</strong>), flat RSS 42.60 &rarr; 42.85 MiB, FDs 23 &rarr; 23</td></tr>
+            <tr><td><strong>Stream C: 16-vCPU Scale &amp; ClickBench Regression</strong></td><td>AWS <code>c6a.4xlarge</code> (16T, 28.2 min)</td><td>ClickBench 43Q vs frozen <code>v6.0-m4.2.2</code> + 10-snapshot Iceberg v2 time-travel, equality deletes &amp; joins</td><td class="good"><strong>43/43</strong> exact (309.3 vs 312.4 ms = <strong>0.99&times;</strong>), <strong>88,622 queries, 0 errors</strong>, flat RSS 93.6 &rarr; 96.9 MiB (HWM 106 MiB), FDs 26 &rarr; 26</td></tr>
+            <tr><td><strong>Local ASan + UBSan + Fuzzer</strong></td><td>Local Linux <code>x86_64</code> (16T ASan + DuckDB differential)</td><td>Full M4 suite + 16T concurrency under ASan/UBSan + 514 randomized SQL queries + 45 corrupt/TCP-RST chaos cases</td><td class="good"><strong>27,364</strong> ASan queries (0 errors/races/leaks), <strong>514/514</strong> bit-exact vs DuckDB <code>v2.0.1</code>, <strong>45/45</strong> chaos survived (0 crashes)</td></tr>
+          </tbody>
+        </table>
+      </div>
 
       <h2>1. ClickBench Blind 1B Randomized Challenger (<code>c6a.4xlarge</code>, Unmodified Upstream Harness)</h2>
       <p class="section-sub">

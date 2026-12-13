@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Downloads &amp; Verification &mdash; ByteVerity MDM v6.0</title>
-  <meta name="description" content="Download Ed25519-signed Linux x86_64 and ARM64 evaluation releases of ByteVerity MDM v6.0 (M4.2) with SHA-256 checksums and public key verification.">
+  <title>Downloads &amp; Verification &mdash; ByteVerity MDM v6.0 (v6.0-m4.5)</title>
+  <meta name="description" content="Download Ed25519-signed Linux x86_64 and ARM64 evaluation releases of ByteVerity MDM v6.0 (v6.0-m4.5) with one-line verified install, SHA-256 checksums, and public key verification.">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
@@ -24,11 +24,21 @@
 <main class="container" style="padding:48px 24px 72px;">
   <h1>Downloads &amp; Cryptographic Verification</h1>
   <p class="lead">
-    Standalone Ed25519-signed Linux evaluation releases for <strong>ByteVerity MDM v6.0 (Phase M4.2)</strong>.
-    Every release bundle contains stripped binaries (<code>mdm60-server</code>, <code>mdm60-client</code>, <code>mdm60-compile</code>),
-    per-file Ed25519 detached signatures (<code>.sig</code>), <code>SHA256SUMS.txt</code>, and <code>BYTEVERITY_RELEASE_PUBKEY.pem</code>.
+    Standalone Ed25519-signed Linux evaluation releases for <strong>ByteVerity MDM v6.0 (<code>v6.0-m4.5</code>)</strong>.
+    Every release bundle contains 6 stripped binaries (<code>mdm</code>, <code>mdm60-server</code>, <code>mdm60-client</code>,
+    <code>mdm60-compile</code>, <code>mdm-hq-iceberg-export</code>, <code>mdm-conv-verify</code>), per-file Ed25519 detached
+    signatures (<code>.sig</code>), <code>SHA256SUMS.txt</code>, <code>EVALUATION_LICENSE.txt</code>, and <code>BYTEVERITY_RELEASE_PUBKEY.pem</code>.
   </p>
 
+  <h2>One-Line Verified Install (Recommended)</h2>
+<pre><code>curl -fsSL https://byteverity.github.io/byteverity-mdm/install.sh | bash
+export PATH="$HOME/.byteverity-mdm/bin:$PATH"
+mdm demo --stores 16</code></pre>
+  <p style="font-size:0.9rem;color:var(--text-muted);">
+    Automatically detects <code>x86_64</code> / <code>arm64</code>, verifies both <code>SHA-256</code> and the detached <code>Ed25519</code> signature via OpenSSL, and runs <code>mdm selftest</code>. For air-gapped environments use <code>bash install.sh --from-local &lt;tarball&gt; --sha256 &lt;hex&gt;</code>.
+  </p>
+
+  <h2>Release <code>v6.0-m4.5</code> Signed Artifacts</h2>
   <div class="table-wrap">
     <table>
       <thead>
@@ -42,59 +52,65 @@
       </thead>
       <tbody>
         <tr>
-          <td><strong>Linux <code>x86_64</code></strong><br><small style="color:var(--text-muted);"><code>x86-64-v3</code> (AVX2, 0 AVX-512, glibc &ge; 2.38)</small></td>
-          <td><code>byteverity-mdm-v6.0-linux-x86_64.tar.gz</code></td>
-          <td class="num">3.58 MB</td>
-          <td><code>919c94e92320c114051ba4dda598d10b09167ff702c579181e6a3696dd07d684</code></td>
+          <td><strong>Linux <code>x86_64</code></strong><br><small style="color:var(--text-muted);"><code>x86-64-v3</code> (AVX2, <code>ZMM=0</code>, glibc &ge; 2.38)</small></td>
+          <td><code>byteverity-mdm-v6.0-m4.5-linux-x86_64.tar.gz</code></td>
+          <td class="num">4.10 MB</td>
+          <td><code>f3dcd4316911529ed717c9de93c0fc7eab661394fc5f88152c8b0fd022d352ab</code></td>
           <td>
-            <a href="https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.2/byteverity-mdm-v6.0-linux-x86_64.tar.gz">tar.gz</a> &middot;
-            <a href="https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.2/byteverity-mdm-v6.0-linux-x86_64.tar.gz.sha256">sha256</a> &middot;
-            <a href="https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.2/byteverity-mdm-v6.0-linux-x86_64.tar.gz.sig">sig</a>
+            <a href="https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.5/byteverity-mdm-v6.0-m4.5-linux-x86_64.tar.gz">tar.gz</a> &middot;
+            <a href="https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.5/byteverity-mdm-v6.0-m4.5-linux-x86_64.tar.gz.sha256">sha256</a> &middot;
+            <a href="https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.5/byteverity-mdm-v6.0-m4.5-linux-x86_64.tar.gz.sig">sig</a>
           </td>
         </tr>
         <tr>
-          <td><strong>Linux <code>arm64</code> / <code>aarch64</code></strong><br><small style="color:var(--text-muted);"><code>ARMv8.2-A</code> (AWS Graviton4, glibc &ge; 2.38)</small></td>
-          <td><code>byteverity-mdm-v6.0-linux-arm64.tar.gz</code></td>
-          <td class="num">2.94 MB</td>
-          <td><code>39f1482937e3c3b9ab425af6186779e809063df96034419a306ce30f97653178</code></td>
+          <td><strong>Linux <code>arm64</code> / <code>aarch64</code></strong><br><small style="color:var(--text-muted);"><code>ARMv8.2-A</code> (AWS Graviton, glibc &ge; 2.38)</small></td>
+          <td><code>byteverity-mdm-v6.0-m4.5-linux-arm64.tar.gz</code></td>
+          <td class="num">3.62 MB</td>
+          <td><code>4e7e48a4334e427fc7be5c42d8ee86810851fc2986a960ba7637c45b026a4ea0</code></td>
           <td>
-            <a href="https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.2/byteverity-mdm-v6.0-linux-arm64.tar.gz">tar.gz</a> &middot;
-            <a href="https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.2/byteverity-mdm-v6.0-linux-arm64.tar.gz.sha256">sha256</a> &middot;
-            <a href="https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.2/byteverity-mdm-v6.0-linux-arm64.tar.gz.sig">sig</a>
+            <a href="https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.5/byteverity-mdm-v6.0-m4.5-linux-arm64.tar.gz">tar.gz</a> &middot;
+            <a href="https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.5/byteverity-mdm-v6.0-m4.5-linux-arm64.tar.gz.sha256">sha256</a> &middot;
+            <a href="https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.5/byteverity-mdm-v6.0-m4.5-linux-arm64.tar.gz.sig">sig</a>
           </td>
         </tr>
         <tr>
-          <td><strong>Release Signing Key &amp; Manifest</strong></td>
-          <td><code>BYTEVERITY_RELEASE_PUBKEY.pem</code> &amp; <code>SHA256SUMS.txt</code></td>
-          <td class="num">&lt;1 KB</td>
-          <td>Ed25519</td>
+          <td><strong>Installer &amp; Release Signing Key</strong></td>
+          <td><code>install.sh</code>, <code>BYTEVERITY_RELEASE_PUBKEY.pem</code> &amp; <code>SHA256SUMS.txt</code></td>
+          <td class="num">&lt;3 KB</td>
+          <td>Ed25519 (<code>c274ef10...</code>)</td>
           <td>
-            <a href="https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.2/BYTEVERITY_RELEASE_PUBKEY.pem">pubkey</a> &middot;
-            <a href="https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.2/SHA256SUMS.txt">SHA256SUMS.txt</a> &middot;
-            <a href="https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.2/SHA256SUMS.txt.sig">sig</a>
+            <a href="https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.5/install.sh">install.sh</a> &middot;
+            <a href="https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.5/BYTEVERITY_RELEASE_PUBKEY.pem">pubkey</a> &middot;
+            <a href="https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.5/SHA256SUMS.txt">SHA256SUMS.txt</a> &middot;
+            <a href="https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.5/SHA256SUMS.txt.sig">sig</a>
           </td>
         </tr>
       </tbody>
     </table>
   </div>
 
-  <h2>Verify Authenticity Before Running</h2>
+  <h2>Manual Verification Before Running</h2>
 <pre><code>ARCH=$(uname -m | sed 's/aarch64/arm64/')
-curl -fsSLO "https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.2/byteverity-mdm-v6.0-linux-${ARCH}.tar.gz"
-curl -fsSLO "https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.2/byteverity-mdm-v6.0-linux-${ARCH}.tar.gz.sha256"
-curl -fsSLO "https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.2/byteverity-mdm-v6.0-linux-${ARCH}.tar.gz.sig"
-curl -fsSLO "https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.2/BYTEVERITY_RELEASE_PUBKEY.pem"
+REL="https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.5"
+curl -fsSLO "$REL/byteverity-mdm-v6.0-m4.5-linux-${ARCH}.tar.gz"
+curl -fsSLO "$REL/byteverity-mdm-v6.0-m4.5-linux-${ARCH}.tar.gz.sha256"
+curl -fsSLO "$REL/byteverity-mdm-v6.0-m4.5-linux-${ARCH}.tar.gz.sig"
+curl -fsSLO "$REL/BYTEVERITY_RELEASE_PUBKEY.pem"
 
 # 1. Verify SHA-256 digest
-sha256sum -c "byteverity-mdm-v6.0-linux-${ARCH}.tar.gz.sha256"
+sha256sum -c "byteverity-mdm-v6.0-m4.5-linux-${ARCH}.tar.gz.sha256"
 
 # 2. Verify Ed25519 detached signature
 openssl pkeyutl -verify -pubin -inkey BYTEVERITY_RELEASE_PUBKEY.pem \
-  -rawin -in "byteverity-mdm-v6.0-linux-${ARCH}.tar.gz" \
-  -sigfile "byteverity-mdm-v6.0-linux-${ARCH}.tar.gz.sig"</code></pre>
+  -rawin -in "byteverity-mdm-v6.0-m4.5-linux-${ARCH}.tar.gz" \
+  -sigfile "byteverity-mdm-v6.0-m4.5-linux-${ARCH}.tar.gz.sig"</code></pre>
+
+  <p style="font-size:0.9rem;color:var(--text-muted);">
+    Earlier ClickBench/TPC-H maintenance releases (<a href="https://github.com/byteverity/byteverity-mdm/releases/tag/v6.0-m4.2.2"><code>v6.0-m4.2.2</code></a>, <a href="https://github.com/byteverity/byteverity-mdm/releases/tag/v6.0-m4.2.1"><code>v6.0-m4.2.1</code></a>, <a href="https://github.com/byteverity/byteverity-mdm/releases/tag/v6.0-m4.2"><code>v6.0-m4.2</code></a>) remain permanently archived on GitHub Releases for benchmark reproducibility.
+  </p>
 
   <div class="callout">
-    <strong>Licensing:</strong> Binaries in <code>bin/</code> are provided under the <a href="../license.html">ByteVerity MDM v6.0 Evaluation &amp; Benchmark Binary License</a>. Benchmark adapters, scripts, and documentation are MIT-licensed.
+    <strong>Licensing:</strong> Proprietary evaluation binaries in <code>bin/</code> are governed by the <a href="../license.html">ByteVerity Software &amp; Evaluation Licence v1.0</a> (same terms as <code>v6.0-m4.2.2</code>: free Personal Community Schedule A &amp; 90-day Public Benchmarking/Evaluation Schedule C; commercial orders via <a href="mailto:mohit@byteverity.com">mohit@byteverity.com</a>). Installers, benchmark adapters, and documentation are MIT-licensed.
   </div>
 </main>
 

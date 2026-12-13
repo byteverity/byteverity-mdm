@@ -1,6 +1,6 @@
 # ByteVerity MDM v6.0 — SQL Dialect & Language Reference
 
-ByteVerity MDM v6.0 executes standard ANSI SQL (PostgreSQL / DuckDB semantics) natively over `.mdm50` columnar tables.
+ByteVerity MDM v6.0 (`v6.0-m4.5`) executes standard ANSI SQL (PostgreSQL / DuckDB semantics) natively over `.mdm50` columnar tables, Apache Parquet files, and Apache Iceberg v2 tables on local filesystems, `https://`, and `s3://`.
 
 ## Data Types
 - Integers: `TINYINT` (int8), `SMALLINT` (int16), `INTEGER` / `INT` (int32), `BIGINT` (int64)
@@ -49,9 +49,20 @@ ByteVerity MDM v6.0 executes standard ANSI SQL (PostgreSQL / DuckDB semantics) n
 - Arithmetic: `+`, `-`, `*`, `/`, `%`, `ABS(x)`, `ROUND(x [, n])`, `FLOOR(x)`, `CEIL(x)`
 - Predicates: `=`, `<>`, `!=`, `<`, `<=`, `>`, `>=`, `BETWEEN`, `IN (...)`, `IS NULL`, `IS NOT NULL`, `AND`, `OR`, `NOT`
 
+## Native Lakehouse SQL (Parquet, Apache Iceberg v2 & Direct `s3://` / `https://`)
+- `read_parquet('<path_or_url_or_s3_glob>')` — Direct zero-ingest Parquet reader (Snappy & ZSTD) with column projection, row-group min/max pruning, pooled TLS 1.3 keep-alive, coalesced parallel S3 Range-GET prefetch, paginated `ListObjectsV2` wildcard globs, and constant-memory streaming row-group aggregation.
+- `read_iceberg('<table_path_or_s3_uri>' [, <snapshot_id>])` — Native Apache Iceberg v2 reader supporting snapshot lineage, time-travel by `snapshot_id`, position deletes, and equality deletes.
+- `EXPORT (<select_query>) TO PARQUET '<path_or_s3_uri>' [COMPRESSION 'SNAPPY'|'ZSTD'] [ROW_GROUP_SIZE n]` — Exports query results to Parquet (uses parallel S3 Multipart Upload with auto-abort on failure for large `s3://` outputs).
+- `EXPORT (<select_query>) TO ICEBERG '<table_path_or_s3_uri>' [COMPRESSION 'SNAPPY'|'ZSTD'] [ROW_GROUP_SIZE n]` — Appends a new Apache Iceberg v2 snapshot atomically.
+- `SHOW ICEBERG SNAPSHOTS '<table_path_or_s3_uri>'` — Lists snapshot IDs, parent links, sequence numbers, timestamps, operations, and record counts.
+- `DELETE ICEBERG EQUALITY '<table_path_or_s3_uri>' COLUMN '<col>' VALUES (v1, v2, ...)` — Writes an Iceberg v2 equality delete snapshot.
+
 ## Runtime Governance & Introspection PRAGMAs
 - `PRAGMA MEMORY_RECONCILE` — Returns JSON reconciling internal `MemoryLedger` reservations against Linux `/proc/<pid>/smaps_rollup` anonymous RSS, cgroup v2 peaks, swap, and untracked `mmap` count.
 - `PRAGMA M4_ADMISSION_STATUS` — Returns JSON telemetry for adaptive query slot admission (`LIGHT`/`MEDIUM`/`HEAVY` slots, pool capacity, active queries, wait times).
+- `PRAGMA LAKEHOUSE_SELFTEST` — Verifies Snappy/ZSTD codecs, Parquet/Iceberg v2 readers/writers, SigV4, and runtime `dlopen` TLS 1.3 (`libssl.so.3`) availability.
+- `PRAGMA ICEBERG_STATS` / `PRAGMA ICEBERG_STATS_RESET` — Inspects or resets remote bytes downloaded, row groups pruned, streaming aggregations executed, TLS handshakes, and pooled connection reuses.
+- `PRAGMA TLS_POOL_CLEAR` — Drains the idle TLS 1.3 keep-alive connection pool.
 
 ## Dialect Notes (vs ClickHouse)
 - Use standard ANSI SQL; do NOT use ClickHouse-proprietary function names (`lengthUTF8`, `lowerUTF8`, `toStartOfHour`, `uniqExact`, `positionUTF8`, `SETTINGS`, `FORMAT`).
